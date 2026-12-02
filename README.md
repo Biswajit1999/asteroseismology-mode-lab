@@ -153,32 +153,18 @@ This is a hand-built approximation of the asymptotic comb (fixed 650 microHz env
 - Aerts, C., Christensen-Dalsgaard, J. and Kurtz, D.W., 2010. Asteroseismology. Springer.
 - Chaplin, W.J. and Miglio, A., 2013. Asteroseismology of solar-type and red-giant stars. Annual Review of Astronomy and Astrophysics, 51, pp.353-392.
 - Kjeldsen, H. and Bedding, T.R., 1995. Amplitudes of stellar oscillations: the implications for asteroseismology. Astronomy and Astrophysics, 293, pp.87-106.
-- Lund, M.N. et al., 2017. Standing on the shoulders of Dwarfs: the Kepler asteroseismic LEGACY sample II - Radii, masses, and ages. The Astrophysical Journal, 835(2), p.172.
+- Lund, M.N. et al., 2017. Standing on the Shoulders of Dwarfs: The Kepler Asteroseismic LEGACY Sample. I. Oscillation Mode Parameters. The Astrophysical Journal, 835(2), p.172.
 
 ## Reference Data: A Real Kepler Target
 
 The reference anchors are no longer generic solar landmarks -- they are placed at the actual
-measured `nu_max = 2089 microHz` and `Delta_nu = 95.5 microHz` for **KIC 5184732 (16 Cygni A)**,
+measured `nu_max = 2089 microHz` and `Delta_nu = 95.5 microHz` for **KIC 5184732 (HD 182756)**,
 a well-studied solar-type oscillator from the Kepler asteroseismic LEGACY sample, queried live
 from the VizieR `J/ApJ/835/172` catalog (Lund et al. 2017). The default `nuMax`/`deltaNu` slider
 values now match this real star so the live mode-comb model and the reference envelope agree at
 default settings. The relative envelope amplitude shape at each landmark remains illustrative;
 the frequency positions themselves are the real measured global parameters, not invented.
 
-## What Mass and Radius Actually Tell Us: Evolutionary State
+## Radius proxy and evolutionary-state limitations
 
-The `EVOLUTIONARY STATE` readout classifies the star by `radius_proxy_Rsun` alone -- a
-genuinely reliable diagnostic for solar-like oscillators, since a star's envelope expands
-substantially as it evolves off the main sequence while `nu_max` and `Delta_nu` both drop
-(Chaplin & Miglio, 2013, *ARA&A*, 51, pp.353-392, section 3):
-
-- `R < 1.5 Rsun` -- main-sequence dwarf, still core-hydrogen-burning.
-- `1.5-3 Rsun` -- subgiant, hydrogen shell burning has begun.
-- `3-10 Rsun` -- red giant branch, degenerate helium core with a large convective envelope.
-- `> 10 Rsun` -- luminous giant, where the scaling relations become increasingly approximate.
-
-At the default parameters (the real KIC 5184732 / 16 Cygni A values), this correctly reads
-**main-sequence dwarf** -- 16 Cygni A is a genuine solar analog still on the main sequence, so
-the classification is a real, verifiable check rather than an arbitrary label. Drag `nuMax`
-down and `deltaNu` down together (both drop as a star evolves) to watch the classification
-move through subgiant into red-giant-branch territory.
+KIC 5184732 is HD 182756, not 16 Cygni A (KIC 12069424). See Morel et al. (2021), A&A 646 A78, Table 1, https://doi.org/10.1051/0004-6361/202039212 and SIMBAD. The stored global parameters are retained; the plotted envelope amplitudes are illustrative. Radius bins in the UI are descriptive teaching categories, not an evolutionary classification. Stellar evolutionary state requires additional information such as temperature, gravity, mode patterns and stellar modelling. The worker assumes solar effective temperature in its scaling proxies.
