@@ -7,8 +7,8 @@
       "label": "Reference",
       "path": "data/reference.json",
       "role": "Data and provenance",
-      "bytes": 1814,
-      "sha256": "1679c354b3931faed4cd8d145ca51ed70f8db7232c2a5b2d70dfadf834419b9f",
+      "bytes": 1819,
+      "sha256": "38cc0f128e36130f5feeae6ccb7b49c93385fc837c695ef8e34b4088b64acb72",
       "hash_basis": "LF-normalised text",
       "format": "JSON",
       "keys": [
