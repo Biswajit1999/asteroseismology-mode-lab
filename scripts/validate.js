@@ -5,6 +5,8 @@ for(const file of required){if(!fs.existsSync(file))failures.push(file+' missing
 const reference=JSON.parse(fs.readFileSync('data/reference.json','utf8'));
 if(!reference.points||reference.points.length<4)failures.push('reference data needs at least four points');
 for(const point of reference.points||[]){if(!Number.isFinite(point.x)||!Number.isFinite(point.y))failures.push('reference point is not finite')}
+if(reference.measured_parameters?.KIC !== 5184732 || reference.measured_parameters?.name !== "HD 182756")failures.push('Reference target identity mismatch');
+if(!reference.citation.includes('Oscillation Mode Parameters'))failures.push('Wrong LEGACY paper citation');
 const readme=fs.readFileSync('README.md','utf8');
 for(const citation of reference.requiredCitations||[]){if(!readme.includes(citation.split('.')[0]))failures.push('README missing citation family '+citation)}
 const combined=required.map(file=>fs.readFileSync(file,'utf8')).join('\n');
